@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estratégia de Marca — Karen · Bahia 2026</title>
+<style>
+  :root {
+    --coral: #E8634A;
+    --coral-esc: #C4442C;
+    --coral-claro: #FDEAE8;
+    --amarelo: #FFB51F;
+    --amarelo-claro: #FFF3D0;
+    --rosa: #FF789F;
+    --rosa-claro: #FFEEF4;
+    --creme: #FFF4E6;
+    --cacau: #5C3D2E;
+    --cacau2: #7A5240;
+    --cinza: #F0EDE8;
+    --cinza2: #D4C9BE;
+    --cinza3: #A89080;
+    --branco: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--cacau);
+    color: var(--cacau);
+    line-height: 1.6;
+  }
+  
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--cacau);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+    border-bottom: 2px solid var(--coral);
+  }
+  .nav-brand { color: var(--amarelo); font-size: 13px; font-family: 'Courier New', monospace; letter-spacing: 0.08em; }
+  .nav-dots { display: flex; gap: 8px; }
+  .nav-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid var(--cinza2);
+    background: transparent; cursor: pointer;
+    color: var(--cinza2); font-size: 10px; font-weight: bold;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .nav-dot:hover, .nav-dot.active { background: var(--coral); border-color: var(--coral); color: white; }
+  
+  /* SLIDES */
+  .slide {
+    min-height: 100vh; width: 100%;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+  
+  /* ── CAPA ── */
+  #s0 { background: var(--cacau); }
+  .capa-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+  .capa-esq {
+    padding: 100px 3rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .capa-dir {
+    background: var(--coral);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dots-bg {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(0,0,0,0.18) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+  }
+  .capa-tag {
+    font-family: 'Courier New', monospace; font-size: 11px;
+    color: var(--amarelo); letter-spacing: 0.12em;
+    margin-bottom: 2rem;
+  }
+  .capa-h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    color: white; line-height: 1.05;
+    font-family: 'Georgia', serif;
+    margin-bottom: 0.3rem;
+  }
+  .capa-h1 span { color: var(--amarelo); display: block; }
+  .capa-sep { width: 64px; height: 3px; background: var(--coral); margin: 1.5rem 0; }
+  .capa-sub { color: var(--cinza2); font-size: 1rem; line-height: 1.7; margin-bottom: 2.5rem; }
+  .palette-strip { display: flex; gap: 6px; }
+  .palette-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7px; font-weight: bold; font-family: monospace;
+  }
+  .capa-big-text {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem;
+  }
+  .capa-quote {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: white; font-family: 'Georgia', serif;
+    font-style: italic; line-height: 1.3;
+  }
+  .capa-quote em { color: var(--amarelo); font-style: normal; display: block; }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: var(--cinza2); font-size: 12px; font-family: monospace;
+    letter-spacing: 0.1em; animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform: translateX(-50%) translateY(0)} 50%{transform: translateX(-50%) translateY(6px)} }
+  
+  /* ── SLIDES INTERNOS ── */
+  .slide-inner {
+    background: var(--creme);
+    min-height: 100vh;
+    padding: 88px 0 0;
+  }
+  .slide-inner.dark { background: var(--cacau); }
+  .slide-inner.coral-bg { background: var(--coral); }
+  
+  .slide-header {
+    background: var(--coral);
+    padding: 3rem 4rem 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .slide-header .dots-bg { opacity: 0.3; }
+  .slide-num {
+    font-size: 6rem; font-weight: 900;
+    color: var(--coral-esc); line-height: 1;
+    font-family: 'Courier New', monospace;
+    position: absolute; right: 3rem; top: 1rem;
+    opacity: 0.6;
+  }
+  .slide-title {
+    font-size: 2rem; color: white;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    font-family: 'Georgia', serif;
+    position: relative; z-index: 1;
+  }
+  .slide-subtitle {
+    color: rgba(255,255,255,0.7); font-size: 0.95rem;
+    margin-top: 0.4rem; position: relative; z-index: 1;
+  }
+  
+  .slide-content { padding: 3rem 4rem; }
+  
+  /* SEÇÃO LABEL */
+  .section-label {
+    font-family: 'Courier New', monospace; font-size: 10px;
+    letter-spacing: 0.15em; color: var(--coral);
+    text-transform: uppercase; margin-bottom: 1rem;
+    padding-bottom: 4px; border-bottom: 1px solid var(--coral);
+    display: inline-block;
+  }
+  
+  /* CALLOUT */
+  .callout {
+    background: white; border-left: 4px solid var(--coral);
+    padding: 1.2rem 1.5rem; border-radius: 0 8px 8px 0;
+    margin: 1.5rem 0;
+  }
+  .callout p { color: var(--cacau); font-size: 0.95rem; line-height: 1.7; }
+  
+  .callout.amarelo { border-color: var(--amarelo); background: var(--amarelo-claro); }
+  .callout.rosa { border-color: var(--rosa); background: var(--rosa-claro); }
+  
+  /* GRID 2 COL */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  
+  /* CARDS */
+  .card {
+    background: white; border-radius: 12px;
+    padding: 1.5rem; border: 1px solid var(--cinza2);
+  }
+  .card.coral-card { background: var(--coral); border-color: var(--coral); }
+  .card.cinza-card { background: var(--cinza); border-color: var(--cinza2); }
+  .card.creme-card { background: var(--creme); border-color: var(--cinza2); }
+  
+  /* BULLET */
+  .bullet-list { list-style: none; }
+  .bullet-list li {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 8px 0; font-size: 0.95rem; color: var(--cacau);
+    border-bottom: 0.5px solid var(--cinza2);
+  }
+  .bullet-list li:last-child { border-bottom: none; }
+  .bullet-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--coral); flex-shrink: 0; margin-top: 7px;
+  }
+  .bullet-dot.amarelo { background: var(--amarelo); }
+  .bullet-dot.rosa { background: var(--rosa); }
+  
+  /* RANKING */
+  .rank-item {
+    display: grid; grid-template-columns: 48px 1fr;
+    gap: 1rem; align-items: start;
+    padding: 1.2rem; border-radius: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--cinza2);
+    background: white;
+  }
+  .rank-item.top { border-color: var(--coral); border-width: 2px; background: var(--coral-claro); }
+  .rank-badge {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 900; font-family: monospace;
+  }
+  .rank-nome { font-size: 1.15rem; font-weight: 700; color: var(--cacau); }
+  .rank-teste { font-size: 0.82rem; color: var(--cacau2); font-style: italic; margin: 4px 0; }
+  .rank-obs { font-size: 0.82rem; color: var(--cinza3); }
+  
+  /* TABELA CANAIS */
+  .canal-row {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 0; margin-bottom: 6px; border-radius: 8px; overflow: hidden;
+  }
+  .canal-label {
+    padding: 14px 16px; font-size: 0.82rem;
+    font-family: monospace; text-transform: uppercase;
+    letter-spacing: 0.05em; font-weight: 700;
+    display: flex; align-items: center;
+  }
+  .canal-frase {
+    padding: 14px 20px; font-size: 1.05rem;
+    font-weight: 700; font-style: italic;
+    display: flex; align-items: center;
+    background: white; color: var(--cacau);
+    border: 1px solid var(--cinza2); border-left: none;
+    border-radius: 0 8px 8px 0;
+  }
+  
+  /* PALETA VISUAL */
+  .color-swatch {
+    border-radius: 12px; overflow: hidden;
+    aspect-ratio: 1 / 1.2;
+    display: flex; flex-direction: column;
+  }
+  .swatch-color { flex: 1; }
+  .swatch-info {
+    background: white; padding: 10px 12px;
+    border: 1px solid var(--cinza2); border-top: none;
+    border-radius: 0 0 12px 12px;
+  }
+  .swatch-nome { font-size: 0.8rem; font-weight: 700; color: var(--cacau); }
+  .swatch-hex { font-size: 0.72rem; font-family: monospace; color: var(--cinza3); }
+  .swatch-uso { font-size: 0.72rem; color: var(--cacau2); margin-top: 2px; }
+  
+  /* DO / DON'T */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .dont-box { background: #FFF0EE; border: 1px solid #F5C4B3; border-radius: 10px; padding: 1.2rem; }
+  .do-box { background: #F0F8EE; border: 1px solid #C0DD97; border-radius: 10px; padding: 1.2rem; }
+  .do-dont-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
+  .do-item, .dont-item { font-size: 0.88rem; padding: 5px 0; display: flex; gap: 8px; }
+  
+  /* FASE CRONOGRAMA */
+  .fase-block {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 0; margin-bottom: 8px; border-radius: 10px; overflow: hidden;
+  }
+  .fase-label {
+    padding: 1.2rem; color: white; font-size: 0.8rem;
+    font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; display: flex; align-items: center;
+    line-height: 1.4;
+  }
+  .fase-items {
+    background: var(--cinza); padding: 1rem 1.5rem;
+    border: 1px solid var(--cinza2); border-left: none;
+    border-radius: 0 10px 10px 0;
+  }
+  .fase-item { font-size: 0.9rem; color: var(--cacau); padding: 4px 0; display: flex; gap: 8px; }
+  
+  /* KIT CARD */
+  .kit-card { border-radius: 12px; overflow: hidden; }
+  .kit-header { padding: 1rem 1.2rem; }
+  .kit-header h3 { color: white; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kit-body { background: white; padding: 1.2rem; border: 1px solid var(--cinza2); border-top: none; border-radius: 0 0 12px 12px; }
+  .kit-desc { font-size: 0.9rem; color: var(--cacau); font-weight: 600; margin-bottom: 6px; }
+  .kit-sub { font-size: 0.8rem; color: var(--cinza3); }
+  
+  /* ASSINATURA BOX */
+  .assinatura-box {
+    background: var(--coral); border-radius: 16px;
+    padding: 2.5rem; text-align: center;
+    position: relative; overflow: hidden;
+    margin: 1.5rem 0;
+  }
+  .assinatura-box .dots-bg { opacity: 0.25; }
+  .assinatura-pre { font-size: 0.75rem; letter-spacing: 0.15em; color: rgba(255,255,255,0.6); text-transform: uppercase; font-family: monospace; position: relative; z-index: 1; }
+  .assinatura-main { font-size: clamp(1.8rem, 4vw, 2.8rem); color: white; font-family: 'Georgia', serif; font-style: italic; margin: 0.5rem 0; position: relative; z-index: 1; }
+  
+  /* ALERTA */
+  .alerta {
+    background: var(--amarelo-claro); border: 2px solid var(--amarelo);
+    border-radius: 10px; padding: 1.2rem 1.5rem;
+    display: flex; gap: 12px; align-items: flex-start; margin: 1.5rem 0;
+  }
+  .alerta-icon { font-size: 1.3rem; }
+  .alerta p { font-size: 0.92rem; color: var(--cacau); }
+  
+  /* SLIDE ENCERRAMENTO */
+  .encerramento {
+    min-height: 100vh; background: var(--cacau);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .enc-coral { position: absolute; bottom: 0; left: 0; right: 0; height: 40vh; background: var(--coral); }
+  .enc-coral .dots-bg { opacity: 0.3; }
+  .enc-content { position: relative; z-index: 2; }
+  .enc-h1 { font-size: clamp(2.5rem, 5vw, 4rem); color: white; line-height: 1.1; }
+  .enc-h1 span { color: var(--amarelo); }
+  .enc-sub { font-size: 1.1rem; color: var(--cinza2); margin-top: 1rem; }
+  .enc-palette { display: flex; gap: 10px; justify-content: center; margin-top: 3rem; }
+  .enc-swatch { width: 48px; height: 48px; border-radius: 50%; }
+  .enc-footer { position: absolute; bottom: 2rem; left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.4); font-size: 11px; font-family: monospace; letter-spacing: 0.08em; }
+  
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 3px;
+    background: rgba(255,255,255,0.1); z-index: 200;
+  }
+  .progress-fill { height: 100%; background: var(--coral); transition: width 0.3s; }
+  
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .capa-grid { grid-template-columns: 1fr; }
+    .capa-dir { min-height: 50vh; }
+    .slide-content { padding: 2rem; }
+    .slide-header { padding: 2rem; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .do-dont { grid-template-columns: 1fr; }
+    .canal-row { grid-template-columns: 1fr; }
+    .canal-label { border-radius: 8px 8px 0 0; }
+    .canal-frase { border-left: 1px solid var(--cinza2); border-radius: 0 0 8px 8px; }
+    .fase-block { grid-template-columns: 1fr; }
+    .fase-label { border-radius: 10px 10px 0 0; }
+    .fase-items { border-left: 1px solid var(--cinza2); border-radius: 0 0 10px 10px; }
+    nav { padding: 0 1rem; }
+    .nav-dots { display: none; }
+  }
+</style>
+</head>
+<body>
+ 
+<nav>
+  <span class="nav-brand">ESTRATÉGIA DE MARCA · KAREN · 2026</span>
+  <div class="nav-dots">
+    <a href="#s0" class="nav-dot active" title="Capa">·</a>
+    <a href="#s1" class="nav-dot" title="Herança">1</a>
+    <a href="#s2" class="nav-dot" title="Posicionamento">2</a>
+    <a href="#s3" class="nav-dot" title="Nomes">3</a>
+    <a href="#s4" class="nav-dot" title="Visual">4</a>
+    <a href="#s5" class="nav-dot" title="Embalagem">5</a>
+    <a href="#s6" class="nav-dot" title="Vendas">6</a>
+    <a href="#s7" class="nav-dot" title="Copa">7</a>
+    <a href="#s8" class="nav-dot" title="iFood">8</a>
+    <a href="#s9" class="nav-dot" title="Cronograma">9</a>
+    <a href="#s10" class="nav-dot" title="Fim">✦</a>
+  </div>
+</nav>
+
+<section class="slide" id="s0">
+  <div class="capa-grid">
+    <div class="capa-esq">
+      <p class="capa-tag">ESTRATÉGIA DE MARCA · BAHIA · MAIO 2026</p>
+      <h1 class="capa-h1">Feito para<span>receber bem.</span></h1>
+      <div class="capa-sep"></div>
+      <p class="capa-sub">Uma nova fase construída sobre uma reputação já validada. O produto não mudou. A liberdade aumentou.</p>
+      <div class="palette-strip">
+        <div class="palette-dot" style="background:#E8634A; color:white;">#E8</div>
+        <div class="palette-dot" style="background:#FFB51F; color:#5C3D2E;">#FF</div>
+        <div class="palette-dot" style="background:#FF789F; color:white;">#FF</div>
+        <div class="palette-dot" style="background:#FFF4E6; color:#5C3D2E; border:1px solid #D4C9BE;">#FF</div>
+        <div class="palette-dot" style="background:#5C3D2E; color:white;">#5C</div>
+      </div>
+    </div>
+    <div class="capa-dir">
+      <div class="dots-bg"></div>
+      <div class="capa-big-text">
+        <p class="capa-quote">
+          "A Karen não está<br>abrindo uma doceria.
+          <em>Está reposicionando<br>uma reputação."</em>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ role para explorar</div>
+</section>
+
+<section class="slide" id="s1"><div class="slide-inner"><div class="slide-header"><div class="dots-bg"></div><div class="slide-num">01</div><h2 class="slide-title">O que a FUÊ deixou de herança</h2><p class="slide-subtitle">O ativo que não some com o fechamento da loja</p></div><div class="slide-content"><p class="section-label">O ativo real</p><ul class="bullet-list"><li><span class="bullet-dot"></span>Percepção de qualidade artesanal consolidada ao longo de anos.</li><li><span class="bullet-dot"></span>Clientela fiel: professoras, condomínios fechados, famílias da região.</li><li><span class="bullet-dot"></span>Memória afetiva — as clientes lembram do produto pelo sabor, não pelo endereço.</li><li><span class="bullet-dot"></span>Boca a boca ativo. A rede existe, só precisa ser reativada.</li><li><span class="bullet-dot"></span>Estética feminina cuidadosa que comunicava capricho e sofisticação.</li></ul></div></div></section>
+
+<section class="slide" id="s10">
+  <div class="encerramento">
+    <div class="enc-coral"><div class="dots-bg"></div></div>
+    <div class="enc-content">
+      <h2 class="enc-h1">Nova fase.<span> Mesma essência.</span></h2>
+      <p class="enc-sub">O produto não mudou. A liberdade aumentou.</p>
+    </div>
+    <p class="enc-footer">ESTRATÉGIA DE MARCA · KAREN · BAHIA 2026 · DOCUMENTO PREPARADO COM USO DE IA</p>
+  </div>
+</section>
+ 
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width: 0%;"></div></div>
+ 
+<script>
+  const dots = document.querySelectorAll('.nav-dot');
+  const progress = document.getElementById('progress');
+  const slides = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'];
+ 
+  function onScroll() {
+    const scrolled = window.scrollY;
+    const total = document.body.scrollHeight - window.innerHeight;
+    const pct = total > 0 ? (scrolled / total) * 100 : 0;
+    progress.style.width = Math.round(pct) + '%';
+ 
+    let active = 0;
+    slides.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight / 2) active = i;
+      }
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === active));
+  }
+ 
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+</body>
+</html>
